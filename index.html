@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Interview Coach</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a href="index.html" class="brand">InterviewAI</a>
+        </header>
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow typing-effect">AI Interview Coach</p>
+                <h1 class="animated-text">Practice live interview rounds with AI</h1>
+                <p class="fade-in-text">Submit your role, JD and resume, then answer questions by typing or speaking. Get evaluation, strengths, and preparation guidance at the end.</p>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-particles">
+                    <div class="particle particle-1"></div>
+                    <div class="particle particle-2"></div>
+                    <div class="particle particle-3"></div>
+                    <div class="particle particle-4"></div>
+                    <div class="particle particle-5"></div>
+                    <div class="particle particle-6"></div>
+                    <div class="particle particle-7"></div>
+                    <div class="particle particle-8"></div>
+                </div>
+                <div class="assistant-card" aria-hidden="true">
+                    <div class="assistant-glow"></div>
+                    <div class="assistant-face"></div>
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="pulse-ring pulse-ring-1"></div>
+                    <div class="pulse-ring pulse-ring-2"></div>
+                    <div class="signal-wave"></div>
+                    <div class="floating-dot dot-1"></div>
+                    <div class="floating-dot dot-2"></div>
+                    <div class="floating-dot dot-3"></div>
+                    <div class="assistant-badge">AI</div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="card" id="setup-page">
+                <div class="section-header">
+                    <span class="badge">Step 1</span>
+                    <h2>Share your role, company, JD and resume</h2>
+                </div>
+                <div class="page-banner setup-banner">Your role, company, and JD are cached for this session. Resume upload is optional. Upload .txt or .pdf if you want the coach to reference your resume.</div>
+                <form id="setup-form">
+                    <label for="role">Desired role</label>
+                    <input type="text" id="role" placeholder="e.g. Frontend Engineer" list="role-suggestions" required>
+
+                    <datalist id="role-suggestions"></datalist>
+
+                    <label for="company">Company name</label>
+                    <input type="text" id="company" placeholder="e.g. Google, Amazon, or your target company" list="company-suggestions" required>
+
+                    <datalist id="company-suggestions"></datalist>
+
+                    <label for="jd">Job description</label>
+                    <textarea id="jd" rows="4" placeholder="Paste the JD here" required></textarea>
+
+                    <label for="resume-file">Upload resume file (.txt or .pdf) — optional</label>
+                    <label class="file-upload">
+                        <span>Choose resume file</span>
+                        <input type="file" id="resume-file" accept=".txt,.pdf">
+                    </label>
+                    <p class="file-hint" id="resume-file-name">No file selected</p>
+
+                    <button type="submit" class="primary-btn">Start Interview</button>
+                </form>
+            </section>
+
+            <section class="card hidden" id="interview-page">
+                <div class="section-header">
+                    <span class="badge">Step 2</span>
+                    <div>
+                        <h2>Interview round</h2>
+                        <div class="status-text"><span id="question-index">1</span> / <span id="question-count">5</span> questions</div>
+                        <div class="status-text"><span id="question-status">Core question</span></div>
+                    </div>
+                </div>
+                <div class="page-banner interview-banner">Speak your answer and submit manually when done. Microphone access persists throughout the session.</div>
+                <div class="question-panel">
+                    <div class="question-chip">AI Coach</div>
+                    <p id="question-text" class="question-text"></p>
+                </div>
+
+                <div class="answer-panel" id="answer-panel">
+                    <textarea id="answer-text" rows="5" placeholder="Type your answer here"></textarea>
+                    <div class="speech-row">
+                        <button type="button" id="speak-btn" class="secondary-btn">Speak answer</button>
+                        <span id="transcription" class="transcription">Transcription will appear here</span>
+                    </div>
+                    <div id="listening-indicator" class="listening-indicator hidden">
+                        <span class="listening-pulse"></span>
+                        Listening for your response...
+                    </div>
+                    <div class="button-row review-buttons">
+                        <button type="button" id="next-btn" class="primary-btn">Submit answer</button>
+                        <button type="button" id="finish-btn" class="secondary-btn">Finish interview</button>
+                    </div>
+                </div>
+
+                <div class="continue-prompt hidden" id="continue-block">
+                    <p>Round complete. Would you like another set of practice questions?</p>
+                    <div class="button-row">
+                        <button type="button" id="continue-yes" class="secondary-btn">Yes, another round</button>
+                        <button type="button" id="continue-no" class="secondary-btn">No, show results</button>
+                    </div>
+                </div>
+
+                <div class="followup hidden" id="followup-block">
+                    <p><strong>Follow-up question:</strong> <span id="followup-text"></span></p>
+                </div>
+            </section>
+
+            <section class="card hidden" id="results-page">
+                <div class="section-header">
+                    <span class="badge">Step 3</span>
+                    <h2>Evaluation & guidance</h2>
+                </div>
+                <div class="page-banner results-banner">Assessment complete — review suggested strengths, weak areas, and preparation guidance.</div>
+                <div class="result-visual" aria-hidden="true">
+                    <div class="result-ring ring-1"></div>
+                    <div class="result-ring ring-2"></div>
+                    <div class="result-ring ring-3"></div>
+                </div>
+                <div class="result-grid">
+                    <div class="result-card score-card">
+                        <p>Overall score</p>
+                        <strong id="score-value">0%</strong>
+                    </div>
+                    <div class="result-card">
+                        <h3>Strengths</h3>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                    <div class="result-card">
+                        <h3>Weak areas</h3>
+                        <ul id="weaknesses-list"></ul>
+                    </div>
+                </div>
+                <div class="guidance-card">
+                    <h3>Preparation guide</h3>
+                    <p id="guidance-text">Use your weak areas to focus practice, review core concepts, and refine your storytelling for behavioral questions.</p>
+                </div>
+                <button type="button" id="restart-btn" class="primary-btn">Restart interview</button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
